@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <title>Undangan Pernikahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="public-page">
+  <main id="invitation" class="invitation-shell">
+    <section class="loading-state" id="loading">Memuat undangan...</section>
+    <section class="error-state hidden" id="not-found">
+      <p class="eyebrow">UNDANGAN DIGITAL</p>
+      <h1>Undangan tidak ditemukan</h1>
+      <p>Periksa kembali tautan undangan yang Anda terima.</p>
+    </section>
+    <article id="invitation-content" class="hidden">
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow light">THE WEDDING OF</p>
+          <h1 id="couple-names">Nama Mempelai</h1>
+          <p id="hero-date" class="hero-date"></p>
+          <button id="open-invitation" class="button button-light">Buka Undangan</button>
+        </div>
+      </section>
+
+      <div id="invitation-details" class="invitation-details hidden">
+        <section class="intro section">
+          <p class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+          <p class="quote" id="quote-text">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup...</p>
+          <p class="quote-source">— QS. Ar-Rum: 21</p>
+          <p class="section-copy">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+        </section>
+
+        <section class="couple section">
+          <div class="person">
+            <div class="portrait-placeholder" id="groom-photo">M</div>
+            <h2 id="groom-name">Mempelai Pria</h2>
+            <p id="groom-parents" class="muted"></p>
+          </div>
+          <div class="ampersand">&amp;</div>
+          <div class="person">
+            <div class="portrait-placeholder" id="bride-photo">M</div>
+            <h2 id="bride-name">Mempelai Wanita</h2>
+            <p id="bride-parents" class="muted"></p>
+          </div>
+        </section>
+
+        <section class="countdown-section section">
+          <p class="eyebrow">MENUJU HARI BAHAGIA</p>
+          <div id="countdown" class="countdown">
+            <div><strong id="days">00</strong><span>Hari</span></div>
+            <div><strong id="hours">00</strong><span>Jam</span></div>
+            <div><strong id="minutes">00</strong><span>Menit</span></div>
+            <div><strong id="seconds">00</strong><span>Detik</span></div>
+          </div>
+        </section>
+
+        <section class="events section">
+          <p class="eyebrow">SAVE THE DATE</p>
+          <h2>Rangkaian Acara</h2>
+          <div class="event-card">
+            <h3>Akad Nikah</h3>
+            <p id="akad-date">Tanggal akan diumumkan</p>
+            <p id="akad-location"></p>
+            <p id="akad-address" class="muted"></p>
+          </div>
+          <div class="event-card">
+            <h3>Resepsi</h3>
+            <p id="reception-date">Tanggal akan diumumkan</p>
+            <p id="reception-location"></p>
+            <p id="reception-address" class="muted"></p>
+          </div>
+        </section>
+
+        <section class="gallery section">
+          <p class="eyebrow">OUR MOMENTS</p>
+          <h2>Galeri</h2>
+          <div id="gallery-grid" class="gallery-grid"><p class="muted">Galeri foto akan segera hadir.</p></div>
+        </section>
+
+        <section class="rsvp-section section">
+          <p class="eyebrow">KONFIRMASI KEHADIRAN</p>
+          <h2>RSVP</h2>
+          <form id="rsvp-form" class="form-card">
+            <label>Nama<input name="guest_name" required maxlength="100" placeholder="Nama Anda"></label>
+            <label>Jumlah tamu
+              <select name="guest_count">
+                <option value="1">1 orang</option><option value="2">2 orang</option>
+                <option value="3">3 orang</option><option value="4">4 orang</option>
+              </select>
+            </label>
+            <label>Konfirmasi
+              <select name="attendance" required>
+                <option value="hadir">Insyaallah hadir</option>
+                <option value="tidak_hadir">Belum dapat hadir</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Kirim Konfirmasi</button>
+            <p class="form-message" id="rsvp-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="wishes-section section">
+          <p class="eyebrow">DOA &amp; UCAPAN</p>
+          <h2>Kirim Ucapan</h2>
+          <form id="wish-form" class="form-card">
+            <label>Nama<input name="guest_name" required maxlength="100" placeholder="Nama Anda"></label>
+            <label>Ucapan<textarea name="message" required maxlength="500" rows="4" placeholder="Tuliskan doa dan ucapan..."></textarea></label>
+            <button class="button" type="submit">Kirim Ucapan</button>
+            <p class="form-message" id="wish-message" aria-live="polite"></p>
+          </form>
+          <div id="wishes-list" class="wishes-list"></div>
+        </section>
+        <footer class="footer">
+          <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir.</p>
+          <h2 id="footer-names">Nama Mempelai</h2>
+          <small>Made with Vowly</small>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <script type="module" src="./assets/js/public.js"></script>
+</body>
+</html>

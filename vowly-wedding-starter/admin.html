@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <title>Dashboard Admin — Vowly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="brand" href="./index.html">vowly<span>.</span></a>
+    <span class="muted">Wedding invitation dashboard</span>
+  </header>
+  <main class="admin-container">
+    <section id="auth-panel" class="panel auth-panel">
+      <p class="eyebrow">VOWLY ADMIN</p>
+      <h1>Kelola undanganmu</h1>
+      <p class="muted">Masuk atau buat akun untuk mulai mengelola undangan.</p>
+      <form id="auth-form" class="form-card">
+        <label>Email<input type="email" name="email" required placeholder="email@contoh.com"></label>
+        <label>Password<input type="password" name="password" required minlength="8" placeholder="Minimal 8 karakter"></label>
+        <div class="button-row">
+          <button class="button" type="submit" data-mode="login">Masuk</button>
+          <button class="button button-outline" type="button" id="signup-button">Buat Akun</button>
+        </div>
+        <p class="form-message" id="auth-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-panel" class="hidden">
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">DASHBOARD</p><h1>Undangan Saya</h1><p id="user-email" class="muted"></p></div>
+        <button id="logout-button" class="button button-outline">Keluar</button>
+      </div>
+      <div class="panel">
+        <div class="panel-heading">
+          <div><h2>Informasi Undangan</h2><p class="muted">Isi data dasar pasangan dan acara.</p></div>
+          <span id="save-status" class="status-text"></span>
+        </div>
+        <form id="invitation-form" class="form-card">
+          <input type="hidden" name="id">
+          <div class="form-grid">
+            <label>Nama mempelai pria<input name="groom_name" required placeholder="Nama lengkap"></label>
+            <label>Nama mempelai wanita<input name="bride_name" required placeholder="Nama lengkap"></label>
+            <label>Orang tua mempelai pria<input name="groom_parents" placeholder="Putra dari Bapak ... dan Ibu ..."></label>
+            <label>Orang tua mempelai wanita<input name="bride_parents" placeholder="Putri dari Bapak ... dan Ibu ..."></label>
+            <label>Slug / alamat undangan<input name="slug" required pattern="[a-z0-9-]+" placeholder="nama-pria-dan-wanita"></label>
+            <label>URL foto sampul<input name="cover_image" type="url" placeholder="https://..."></label>
+            <label>Tanggal akad<input name="akad_date" type="datetime-local"></label>
+            <label>Lokasi akad<input name="akad_location" placeholder="Nama gedung / tempat"></label>
+            <label>Alamat akad<input name="akad_address" placeholder="Alamat lengkap"></label>
+            <label>Tanggal resepsi<input name="reception_date" type="datetime-local"></label>
+            <label>Lokasi resepsi<input name="reception_location" placeholder="Nama gedung / tempat"></label>
+            <label>Alamat resepsi<input name="reception_address" placeholder="Alamat lengkap"></label>
+          </div>
+          <label>Kutipan / pengantar<textarea name="quote" rows="3">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...</textarea></label>
+          <div class="button-row">
+            <button class="button" type="submit">Simpan Undangan</button>
+            <button class="button button-outline" type="button" id="new-invitation">Undangan Baru</button>
+          </div>
+          <p class="form-message" id="save-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><h2>Undangan tersimpan</h2><p class="muted">Pilih undangan untuk diedit atau dibagikan.</p></div></div>
+        <div id="invitation-list" class="invitation-list"><p class="muted">Belum ada undangan.</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><h2>Konfirmasi kehadiran</h2><p class="muted">Daftar RSVP untuk undangan yang dipilih.</p></div></div>
+        <div id="rsvp-list" class="table-wrap"><p class="muted">Pilih undangan untuk melihat RSVP.</p></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./assets/js/admin.js"></script>
+</body>
+</html>
